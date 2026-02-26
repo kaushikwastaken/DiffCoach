@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffcoach"
+version = "0.1.0"
+description = "Pre-push code change analyzer built on CodeMap"
+requires-python = ">=3.10"
+dependencies = [
+    "codemap",
+    "click",
+    "rich",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+diffcoach = "diffcoach.cli:diffcoach"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

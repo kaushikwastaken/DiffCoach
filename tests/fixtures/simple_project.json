@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "root": "/Users/kaudhana/Documents/Projects/codemap/tests/fixtures/simple_project",
+  "files": [
+    {
+      "path": "include/utils.h",
+      "language": "c",
+      "lines": 12,
+      "dependencies": [
+        {"target": "parser.h", "kind": "local", "line": 7}
+      ],
+      "symbols": {
+        "definitions": [
+          {"name": "utils_clamp", "kind": "function", "line": 9, "end_line": 9, "signature": "int  utils_clamp(int val, int lo, int hi)"}
+        ],
+        "references": []
+      }
+    },
+    {
+      "path": "include/types.h",
+      "language": "c",
+      "lines": 17,
+      "dependencies": [
+        {"target": "stdint.h", "kind": "system", "line": 4},
+        {"target": "stddef.h", "kind": "system", "line": 5}
+      ],
+      "symbols": {
+        "definitions": [],
+        "references": []
+      }
+    },
+    {
+      "path": "include/parser.h",
+      "language": "c",
+      "lines": 17,
+      "dependencies": [
+        {"target": "types.h", "kind": "local", "line": 4},
+        {"target": "utils.h", "kind": "local", "line": 5}
+      ],
+      "symbols": {
+        "definitions": [
+          {"name": "parser_destroy", "kind": "function", "line": 14, "end_line": 14, "signature": "void    parser_destroy(Parser *p)"},
+          {"name": "parser_run", "kind": "function", "line": 15, "end_line": 15, "signature": "Status  parser_run(Parser *p, Point *out)"}
+        ],
+        "references": []
+      }
+    },
+    {
+      "path": "src/utils.c",
+      "language": "c",
+      "lines": 18,
+      "dependencies": [
+        {"target": "utils.h", "kind": "local", "line": 1},
+        {"target": "stdlib.h", "kind": "system", "line": 2},
+        {"target": "string.h", "kind": "system", "line": 3}
+      ],
+      "symbols": {
+        "definitions": [
+          {"name": "utils_clamp", "kind": "function", "line": 5, "end_line": 9, "signature": "int utils_clamp(int val, int lo, int hi)"},
+          {"name": "utils_strdup", "kind": "function", "line": 11, "end_line": 18, "signature": "char *utils_strdup(const char *s)"}
+        ],
+        "references": [
+          {"name": "strlen", "kind": "call", "line": 13},
+          {"name": "malloc", "kind": "call", "line": 14},
+          {"name": "memcpy", "kind": "call", "line": 16}
+        ]
+      }
+    },
+    {
+      "path": "src/main.c",
+      "language": "c",
+      "lines": 24,
+      "dependencies": [
+        {"target": "parser.h", "kind": "local", "line": 1},
+        {"target": "stdio.h", "kind": "system", "line": 2},
+        {"target": "stdlib.h", "kind": "system", "line": 3}
+      ],
+      "symbols": {
+        "definitions": [
+          {"name": "main", "kind": "function", "line": 5, "end_line": 24, "signature": "int main(int argc, char *argv[])"}
+        ],
+        "references": [
+          {"name": "fprintf", "kind": "call", "line": 7},
+          {"name": "parser_create", "kind": "call", "line": 11},
+          {"name": "parser_run", "kind": "call", "line": 15},
+          {"name": "printf", "kind": "call", "line": 17},
+          {"name": "fprintf", "kind": "call", "line": 19},
+          {"name": "parser_destroy", "kind": "call", "line": 22}
+        ]
+      }
+    },
+    {
+      "path": "src/parser.c",
+      "language": "c",
+      "lines": 30,
+      "dependencies": [
+        {"target": "parser.h", "kind": "local", "line": 1},
+        {"target": "utils.h", "kind": "local", "line": 2},
+        {"target": "stdlib.h", "kind": "system", "line": 3},
+        {"target": "string.h", "kind": "system", "line": 4}
+      ],
+      "symbols": {
+        "definitions": [
+          {"name": "parser_create", "kind": "function", "line": 6, "end_line": 13, "signature": "Parser *parser_create(const char *input)"},
+          {"name": "parser_destroy", "kind": "function", "line": 15, "end_line": 19, "signature": "void parser_destroy(Parser *p)"},
+          {"name": "parser_run", "kind": "function", "line": 21, "end_line": 30, "signature": "Status parser_run(Parser *p, Point *out)"}
+        ],
+        "references": [
+          {"name": "malloc", "kind": "call", "line": 7},
+          {"name": "utils_strdup", "kind": "call", "line": 9},
+          {"name": "strlen", "kind": "call", "line": 11},
+          {"name": "free", "kind": "call", "line": 17},
+          {"name": "free", "kind": "call", "line": 18},
+          {"name": "utils_clamp", "kind": "call", "line": 24},
+          {"name": "utils_clamp", "kind": "call", "line": 25}
+        ]
+      }
+    }
+  ],
+  "call_graph": [
+    {"caller_file": "src/main.c", "caller": "main", "callee_file": "src/parser.c", "callee": "parser_create", "line": 11},
+    {"caller_file": "src/main.c", "caller": "main", "callee_file": "include/parser.h", "callee": "parser_run", "line": 15},
+    {"caller_file": "src/main.c", "caller": "main", "callee_file": "include/parser.h", "callee": "parser_destroy", "line": 22},
+    {"caller_file": "src/parser.c", "caller": "parser_create", "callee_file": "src/utils.c", "callee": "utils_strdup", "line": 9},
+    {"caller_file": "src/parser.c", "caller": "parser_run", "callee_file": "include/utils.h", "callee": "utils_clamp", "line": 24},
+    {"caller_file": "src/parser.c", "caller": "parser_run", "callee_file": "include/utils.h", "callee": "utils_clamp", "line": 25}
+  ]
+}
